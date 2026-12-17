@@ -58,6 +58,22 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outli
 .pick b{font:600 24px var(--serif);min-width:150px;text-align:center}
 .pick button{width:44px;height:44px;border-radius:50%;background:none;border:1px solid var(--line);display:grid;place-items:center}
 .pick button:active{background:#ffffff14}.pick svg{width:9px;height:16px}
+.sw{display:flex;justify-content:center;gap:4px;margin:12px 0 0}
+.sw button{width:46px;height:46px;border-radius:50%;border:0;background:none;padding:8px}
+.sw span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 1px #ffffff47}
+.sw [aria-pressed=true] span{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.why{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.why li{padding:16px 0;border-bottom:1px solid var(--line)}
+.why b{display:block;font:600 25px/1.1 var(--serif);margin-bottom:4px}
+.why span{color:var(--soft)}
+.lead{font:500 24px/1.25 var(--serif);margin:18px 0 6px}
+.verse.first{margin-top:4px;padding-top:0;border-top:0}
+.kinds{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.kinds button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:76px;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;text-align:left}
+.kinds button:active{background:#ffffff0d}
+.kinds b{display:block;font:600 25px/1.1 var(--serif)}.kinds span{font-size:15px;color:var(--soft)}
+.kinds svg{flex:none;width:8px;height:14px;opacity:.6}
+.q{font:600 27px/1.15 var(--serif);margin:14px 0 12px}
 .dots{display:flex;justify-content:center;gap:7px;margin:10px 0 0}.dots i{width:6px;height:6px;border-radius:50%;background:#f5efe340}.dots i.on{background:var(--ink)}
 /* gifts */
 .gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 0}
@@ -100,12 +116,11 @@ textarea::placeholder{color:#2b241c66}
  <clipPath id="c-body"><path d="M64 70H136L138 165C139 185 150 196 168 204C192 215 196 244 178 258C166 267 150 268 128 268H92C66 268 52 252 54 228C55 214 60 200 62 180Z"/></clipPath>
  <linearGradient id="g-shade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
  <linearGradient id="g-cuff" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
- <linearGradient id="g-velvet" x1="0" x2="1"><stop offset="0" stop-color="#8a2a3c"/><stop offset=".22" stop-color="#5b1524"/><stop offset=".45" stop-color="#7c2333"/><stop offset=".7" stop-color="#521120"/><stop offset="1" stop-color="#3c0b17"/></linearGradient>
- <pattern id="p-cable" width="26" height="20" patternUnits="userSpaceOnUse"><path d="M3 0V20M23 0V20" stroke="#d6cab2" stroke-width="2"/><path d="M9 0C9 6 17 6 17 10C17 14 9 14 9 20" fill="none" stroke="#c2b498" stroke-width="3.2"/><path d="M17 0C17 6 9 6 9 10C9 14 17 14 17 20" fill="none" stroke="#dbd0bb" stroke-width="3.2"/></pattern>
+ <linearGradient id="g-sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".13"/><stop offset=".7" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+ <pattern id="p-cable" width="26" height="20" patternUnits="userSpaceOnUse"><path d="M3 0V20M23 0V20" stroke="#000" stroke-opacity=".1" stroke-width="2"/><path d="M9 0C9 6 17 6 17 10C17 14 9 14 9 20" fill="none" stroke="#000" stroke-opacity=".17" stroke-width="3.2"/><path d="M17 0C17 6 9 6 9 10C9 14 17 14 17 20" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3.2"/></pattern>
  <pattern id="p-rib" width="7" height="10" patternUnits="userSpaceOnUse"><path d="M3.5 0V10" stroke="#000" stroke-opacity=".1" stroke-width="1.6"/></pattern>
  <pattern id="p-nordic" width="32" height="66" patternUnits="userSpaceOnUse"><g fill="none" stroke="#f5efe3" stroke-width="2.4"><path d="M0 12L8 4L16 12L24 4L32 12"/><path d="M16 26L25 37L16 48L7 37Z"/><path d="M0 33V41M-4 37H4M32 33V41M28 37H36"/><path d="M0 62L8 54L16 62L24 54L32 62"/></g><g fill="#f5efe3"><circle cx="4" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><circle cx="20" cy="19" r="1.7"/><circle cx="28" cy="19" r="1.7"/><circle cx="16" cy="37" r="2.6"/></g></pattern>
- <pattern id="p-tartan" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="14" height="44" fill="#16382b" opacity=".78"/><rect width="44" height="14" fill="#16382b" opacity=".78"/><path d="M28 0V44M0 28H44" stroke="#eadcbd" stroke-width="1.5" opacity=".8"/><path d="M36 0V44M0 36H44" stroke="#111" stroke-width="2.2" opacity=".5"/></pattern>
- <pattern id="p-ticking" width="20" height="10" patternUnits="userSpaceOnUse"><path d="M6 0V10M10 0V10" stroke="#3f5266" stroke-width="1.5"/></pattern>
+ <pattern id="p-tartan" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="14" height="44" fill="#000" opacity=".42"/><rect width="44" height="14" fill="#000" opacity=".42"/><path d="M28 0V44M0 28H44" stroke="#eadcbd" stroke-width="1.5" opacity=".8"/><path d="M36 0V44M0 36H44" stroke="#111" stroke-width="2.2" opacity=".5"/></pattern>
  <pattern id="p-stars" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M36 6l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2z" fill="#ecd9a0"/><g fill="#f5efe3"><circle cx="9" cy="11" r="1.7"/><circle cx="20" cy="34" r="2.1"/><circle cx="44" cy="40" r="1.5"/><circle cx="8" cy="46" r="1.2"/><circle cx="30" cy="47" r="1"/></g></pattern>
  <pattern id="p-fur" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M2 7l1-4M6 8l1-5" stroke="#000" stroke-opacity=".07" stroke-width="1.2" stroke-linecap="round"/></pattern>
 </defs></svg>
@@ -116,20 +131,25 @@ textarea::placeholder{color:#2b241c66}
 const PEOPLE=['Katie','Erika','Taylor','Dad','Mom','Hannah','Carson'];
 // who writes to whom: one loop, so everyone gives one note and gets one
 const GIVES={Erika:'Carson',Carson:'Katie',Katie:'Dad',Dad:'Hannah',Hannah:'Taylor',Taylor:'Mom',Mom:'Erika'};
-// each design is saved by its main color
+// each design comes in four colors; a stocking is saved as its color code
 const STYLES=[
- {n:'Nordic',hex:'#a8322d',body:'#a8322d',tex:'p-nordic',cuff:'#f5efe3',patch:'#f5efe3',ink:'#a8322d',loop:'#f5efe3',rib:1},
- {n:'Cable knit',hex:'#ece3d2',body:'#ece3d2',tex:'p-cable',cuff:'#e2d7c2',patch:'#d9ccb3',ink:'#8f2a2a',loop:'#c8553d',rib:1},
- {n:'Velvet',hex:'#6b1d2c',body:'url(#g-velvet)',tex:'',cuff:'#f7f2e8',patch:'',ink:'#5b1524',loop:'#cfae6b',fur:1},
- {n:'Tartan',hex:'#8f2a2a',body:'#8f2a2a',tex:'p-tartan',cuff:'#f3ecdd',patch:'',ink:'#16382b',loop:'#eadcbd',fur:1},
- {n:'Linen stripe',hex:'#e6dccb',body:'#e6dccb',tex:'p-ticking',cuff:'#d6c8ae',patch:'#d6c8ae',ink:'#2f4054',loop:'#c8553d',stitch:1},
- {n:'Starry night',hex:'#1f2f4d',body:'#1f2f4d',tex:'p-stars',cuff:'#f5efe3',patch:'#2b406a',ink:'#1f2f4d',loop:'#cfae6b',rib:1}];
+ {n:'Nordic',v:['#a8322d','#2c6a50','#27406b','#b8862f'],tex:'p-nordic',cuff:'#f5efe3',patch:'#f5efe3',ink:'main',loop:'#f5efe3',rib:1},
+ {n:'Cable knit',v:['#ece3d2','#e2c3ba','#b7c3a6','#c7ccd1'],inks:['#8f2a2a','#7a2a2a','#2c4a3a','#2f4054'],tex:'p-cable',cuff:'main',dim:1,patch:'shade',loop:'#c8553d',rib:1},
+ {n:'Velvet',v:['#6b1d2c','#1d5442','#243a63','#4d2b55'],sheen:1,cuff:'#f7f2e8',ink:'main',loop:'#cfae6b',fur:1},
+ {n:'Tartan',v:['#8f2a2a','#2d6b51','#2a3f66','#b5853f'],tex:'p-tartan',cuff:'#f3ecdd',ink:'#2b241c',loop:'#eadcbd',fur:1},
+ {n:'Linen stripe',v:['#3f5266','#a03a30','#2f6a4f','#4a4640'],base:'#e6dccb',stripe:1,cuff:'#d6c8ae',patch:'#d6c8ae',ink:'main',loop:'main',stitch:1},
+ {n:'Starry night',v:['#1f2f4d','#17443a','#3d2a55','#262a33'],tex:'p-stars',cuff:'#f5efe3',patch:'light',ink:'main',loop:'#cfae6b',rib:1}];
+const HEX={};STYLES.forEach((s,i)=>s.v.forEach((h,k)=>HEX[h]={style:i,col:k}));
 const GIFTS=[
  {t:'Forgiveness',d:'Because of Him, our mistakes are not the end of the story.',q:'He who has repented of his sins, the same is forgiven, and I, the Lord, remember them no more.',r:'Doctrine and Covenants 58:42',c:['#a8322d','#f5efe3']},
- {t:'Peace',d:'A peace the world cannot give, and cannot take away.',q:'Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you.',r:'John 14:27',c:['#ece3d2','#16382b']},
+ {t:'Peace',d:'A peace the world cannot give, and cannot take away.',q:'Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you.',r:'John 14:27',c:['#ece3d2','#2c6a50']},
  {t:'The Resurrection',d:'A gift for every person who has ever lived.',q:'For as in Adam all die, even so in Christ shall all be made alive.',r:'1 Corinthians 15:22',c:['#1f2f4d','#cfae6b']},
  {t:'Eternal life',d:'Received as we come to Him and endure to the end.',q:'You shall have eternal life, which gift is the greatest of all the gifts of God.',r:'Doctrine and Covenants 14:7',c:['#cfae6b','#8f2a2a']}];
-const STARTS=['One thing I love about you is ','Thank you for ','I see Christ in you when ','This year I noticed '];
+const KINDS=[
+ {t:'A thank-you',d:'For something they did, or for who they are.',q:n=>`What do you want to thank ${n} for?`,ph:'Thank you for '},
+ {t:'Something I admire',d:'A strength or a goodness you see in them.',q:n=>`What do you admire in ${n}?`,ph:'I admire the way you '},
+ {t:'A favorite memory',d:'A moment with them you still think about.',q:n=>`What moment with ${n} do you treasure?`,ph:'I still think about the time '},
+ {t:'A promise',d:'Something you will do for them this coming year.',q:n=>`What will you do for ${n} this year?`,ph:'This year I will '}];
 const BODY='M64 70H136L138 165C139 185 150 196 168 204C192 215 196 244 178 258C166 267 150 268 128 268H92C66 268 52 252 54 228C55 214 60 200 62 180Z';
 const key=n=>n.toLowerCase();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -137,72 +157,93 @@ const app=document.getElementById('app');
 const chev='<svg viewBox="0 0 11 19" aria-hidden="true"><path d="M9.5 1.5L1.5 9.5l8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const chevR='<svg viewBox="0 0 11 19" aria-hidden="true"><path d="M1.5 1.5l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const fresh=()=>({name:'',style:0,step:'who',open:[],sent:'',hung:false,live:false,draft:''});
+const fresh=()=>({name:'',style:0,col:0,kind:-1,step:'who',open:[],sent:'',hung:false,live:false,draft:''});
 let me=fresh();
-try{Object.assign(me,JSON.parse(localStorage.getItem('fam-stk2')||'{}'))}catch(e){}
-if(!(me.style>=0&&me.style<STYLES.length))me.style=0;
-const save=()=>{try{localStorage.setItem('fam-stk2',JSON.stringify(me))}catch(e){}};
+try{Object.assign(me,JSON.parse(localStorage.getItem('fam-stk3')||'{}'))}catch(e){}
+if(!(me.style>=0&&me.style<STYLES.length))me.style=0;if(!(me.col>=0&&me.col<4))me.col=0;
+const save=()=>{try{localStorage.setItem('fam-stk3',JSON.stringify(me))}catch(e){}};
 let live=false,S={},N={},view='',reveal=false,resetArm=false;
-const styleOf=hex=>{const i=STYLES.findIndex(s=>s.hex===hex);return i<0?0:i};
+const lookOf=hex=>HEX[hex]||{style:0,col:0};
 
-function sock(si,name,o={}){
- const s=STYLES[si]||STYLES[0],label=`${esc(name)}'s stocking`;
+let uid=0;
+function sock(si,ci,name,o={}){
+ const s=STYLES[si]||STYLES[0],main=s.v[ci]||s.v[0],R=x=>x==='main'?main:x,id='k'+(uid++),label=`${esc(name)}'s stocking`;
  if(o.ghost)return `<svg viewBox="0 0 200 290" role="img" aria-label="${label}, not hung yet"><g fill="none" stroke="#f5efe3" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="7 7"><path d="${BODY}"/><rect x="52" y="40" width="96" height="46" rx="12"/></g><text x="100" y="150" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="600" font-size="24" fill="#f5efe3" fill-opacity=".6">${esc(name)}</text></svg>`;
- const fs=name.length>5?21:name.length>3?24:26;
+ const fs=name.length>5?21:name.length>3?24:26,ink=s.inks?s.inks[ci]||s.inks[0]:R(s.ink),loop=R(s.loop),cuff=R(s.cuff);
+ const patch=!s.patch?'':s.patch==='shade'?'fill="#000" opacity=".1"':s.patch==='light'?'fill="#fff" opacity=".14"':`fill="${s.patch}"`;
  return `<svg viewBox="0 0 200 290" role="img" aria-label="${label}">`+
- `<path d="M72 46C60 30 62 9 75 8C88 9 86 30 80 46" fill="none" stroke="${s.loop}" stroke-width="6" stroke-linecap="round"/>`+
- (s.stitch?'<path d="M75 8c-14 10-22 24-24 40" fill="none" stroke="#c8553d" stroke-width="2"/><circle cx="50" cy="54" r="8" fill="#c8553d"/><circle cx="47" cy="51" r="3" fill="#fff" opacity=".25"/>':'')+
+ (s.stripe?`<defs><pattern id="${id}" width="20" height="10" patternUnits="userSpaceOnUse"><path d="M6 0V10M10 0V10" stroke="${main}" stroke-width="1.6"/></pattern></defs>`:'')+
+ `<path d="M72 46C60 30 62 9 75 8C88 9 86 30 80 46" fill="none" stroke="${loop}" stroke-width="6" stroke-linecap="round"/>`+
+ (s.stitch?`<path d="M75 8c-14 10-22 24-24 40" fill="none" stroke="${main}" stroke-width="2"/><circle cx="50" cy="54" r="8" fill="${main}"/><circle cx="47" cy="51" r="3" fill="#fff" opacity=".25"/>`:'')+
  (o.glow?'<g transform="rotate(9 118 40)"><rect x="96" y="6" width="50" height="58" rx="3" fill="#fbf6ea"/><path d="M104 20h34M104 29h34M104 38h22" stroke="#c9bda6" stroke-width="2.4" stroke-linecap="round"/><path d="M136 49c-3-5-10-1-5 4l5 5 5-5c5-5-2-9-5-4z" fill="#c8553d"/></g>':'')+
- `<path d="${BODY}" fill="${s.body}"/><g clip-path="url(#c-body)">`+
+ `<path d="${BODY}" fill="${s.base||main}"/><g clip-path="url(#c-body)">`+
  (s.tex?`<rect x="40" y="60" width="170" height="220" fill="url(#${s.tex})"/>`:'')+
- (s.patch?`<ellipse cx="58" cy="252" rx="36" ry="30" fill="${s.patch}"/><ellipse cx="184" cy="238" rx="26" ry="34" fill="${s.patch}"/>`:'')+
+ (s.stripe?`<rect x="40" y="60" width="170" height="220" fill="url(#${id})"/>`:'')+
+ (s.sheen?'<rect x="40" y="60" width="170" height="220" fill="url(#g-sheen)"/>':'')+
+ (patch?`<ellipse cx="58" cy="252" rx="36" ry="30" ${patch}/><ellipse cx="184" cy="238" rx="26" ry="34" ${patch}/>`:'')+
  `<rect x="40" y="60" width="170" height="220" fill="url(#g-shade)"/><rect x="52" y="84" width="96" height="9" fill="#000" opacity=".2"/></g>`+
- (s.fur?`<g fill="${s.cuff}">${[58,71,84,97,110,123,136,146].map((x,i)=>`<circle cx="${x}" cy="${85+(i%2)*2}" r="9"/>`).join('')}<circle cx="53" cy="52" r="8"/><circle cx="53" cy="70" r="9"/><circle cx="148" cy="52" r="8"/><circle cx="148" cy="70" r="9"/><rect x="50" y="38" width="100" height="48" rx="15"/></g><rect x="50" y="38" width="100" height="56" rx="15" fill="url(#p-fur)"/>`
-  :`<rect x="52" y="40" width="96" height="46" rx="11" fill="${s.cuff}"/>`+(s.rib?'<rect x="52" y="40" width="96" height="46" rx="11" fill="url(#p-rib)"/>':'')+(s.stitch?'<path d="M58 79H142" stroke="#c8553d" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>':''))+
+ (s.fur?`<g fill="${cuff}">${[58,71,84,97,110,123,136,146].map((x,i)=>`<circle cx="${x}" cy="${85+(i%2)*2}" r="9"/>`).join('')}<circle cx="53" cy="52" r="8"/><circle cx="53" cy="70" r="9"/><circle cx="148" cy="52" r="8"/><circle cx="148" cy="70" r="9"/><rect x="50" y="38" width="100" height="48" rx="15"/></g><rect x="50" y="38" width="100" height="56" rx="15" fill="url(#p-fur)"/>`
+  :`<rect x="52" y="40" width="96" height="46" rx="11" fill="${cuff}"/>`+(s.dim?'<rect x="52" y="40" width="96" height="46" rx="11" fill="#000" opacity=".07"/>':'')+(s.rib?'<rect x="52" y="40" width="96" height="46" rx="11" fill="url(#p-rib)"/>':'')+(s.stitch?`<path d="M58 79H142" stroke="${main}" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>`:''))+
  `<rect x="52" y="40" width="96" height="46" rx="11" fill="url(#g-cuff)"/>`+
- `<text x="100" y="${s.stitch?68:71}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="600" font-size="${fs}" fill="${s.ink}">${esc(name)}</text></svg>`;
+ `<text x="100" y="${s.stitch?68:71}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="600" font-size="${fs}" fill="${ink}">${esc(name)}</text></svg>`;
 }
 const present=c=>`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="46" width="88" height="62" rx="3" fill="${c[0]}"/><rect x="16" y="46" width="88" height="12" fill="#000" opacity=".16"/><rect x="10" y="32" width="100" height="20" rx="3" fill="${c[0]}"/><rect x="10" y="32" width="100" height="20" rx="3" fill="#fff" opacity=".1"/><rect x="53" y="32" width="14" height="76" fill="${c[1]}"/><path d="M60 32C44 8 22 20 38 30zM60 32C76 8 98 20 82 30z" fill="none" stroke="${c[1]}" stroke-width="7" stroke-linejoin="round"/><circle cx="60" cy="31" r="6" fill="${c[1]}"/></svg>`;
 const verse=(q,r)=>`<blockquote class="verse">${q}<cite>${r}</cite></blockquote>`;
-const bar=(n)=>`<div class="bar"><button class="back" data-a="back" aria-label="Back">${chev}<span>Back</span></button>${n?`<span class="where">Step ${n} of 3</span>`:''}</div>`;
+const bar=(n)=>`<div class="bar"><button class="back" data-a="back" aria-label="Back">${chev}<span>Back</span></button>${n?`<span class="where">Step ${n} of 4</span>`:''}</div>`;
 
 function render(){
  const v=location.hash==='#mantel'?'mantel':me.step;view=v;
  app.className=v==='mantel'?'wide':'';
  let h='';
  if(v==='who'){
-  h=`<div class="bar"></div><main><p class="over">Seeing Christ in Christmas</p><h1>Whose stocking is this?</h1><p class="soft">Tap your name to begin.</p>
+  h=`<div class="bar"></div><main><p class="over">Seeing Christ in Christmas</p><h1>Choose your stocking</h1><p class="soft">Tap your name to begin.</p>
   <ul class="list">${PEOPLE.map(p=>`<li><button data-a="who" data-n="${p}">${p}<small>${S[key(p)]?'On the mantel':''}${chevR}</small></button></li>`).join('')}</ul>
   <button class="text" data-a="mantel">See the family mantel</button></main>`;
  }else if(v==='hang'){
-  h=`${bar(1)}<main><h1>Choose your stocking, ${esc(me.name)}</h1><p class="soft">Swipe to pick the one that feels like you.</p>
-  <div class="rail" id="rail" tabindex="0" aria-label="Stocking designs">${STYLES.map((s,i)=>`<div class="${i===me.style?'on':''}" data-i="${i}">${sock(i,me.name)}</div>`).join('')}</div>
-  <div class="pick"><button data-a="prev" aria-label="Previous design">${chev}</button><b id="sname">${STYLES[me.style].n}</b><button data-a="next" aria-label="Next design">${chevR}</button></div>
+  const st=STYLES[me.style];
+  h=`${bar(1)}<main><h1>Make it yours, ${esc(me.name)}</h1><p class="soft">Swipe for a design, then pick a color.</p>
+  <div class="rail" id="rail" tabindex="0" aria-label="Stocking designs">${STYLES.map((s,i)=>`<div class="${i===me.style?'on':''}" data-i="${i}">${sock(i,me.col,me.name)}</div>`).join('')}</div>
+  <div class="pick"><button data-a="prev" aria-label="Previous design">${chev}</button><b id="sname">${st.n}</b><button data-a="next" aria-label="Next design">${chevR}</button></div>
+  <div class="sw" id="sw">${[0,1,2,3].map(k=>`<button data-a="col" data-k="${k}" aria-label="Color ${k+1}" aria-pressed="${k===me.col}"><span style="background:${st.v[k]}"></span></button>`).join('')}</div>
   <div class="dots" id="dots">${STYLES.map((s,i)=>`<i class="${i===me.style?'on':''}"></i>`).join('')}</div>
   ${verse('I have called thee by thy name; thou art mine.','Isaiah 43:1')}</main>
   <div class="cta"><button class="go" data-a="hang">Hang it on the mantel</button></div>`;
+ }else if(v==='why'){
+  h=`${bar(2)}<main><p class="over">Seeing Christ in Christmas</p><h1>Why a stocking?</h1>
+  <p class="soft">Nobody made the Christmas stocking to be a religious symbol, and it isn't in the scriptures. But look at what a stocking does, and it can become a reminder of Jesus Christ.</p>
+  <ul class="why">
+   <li><b>It has your name on it.</b><span>Heavenly Father and Jesus Christ know you by name. You are never one of a crowd to Them.</span></li>
+   <li><b>It hangs empty, waiting.</b><span>We come to the Savior needing things we cannot give ourselves.</span></li>
+   <li><b>Someone who loves you fills it.</b><span>What's inside on Christmas morning is not earned or bought by you. It is given.</span></li>
+  </ul>
+  <p class="lead">So a stocking can remind us of the gifts Heavenly Father and His Son offer each of us.</p>
+  ${verse('For behold, this is my work and my glory—to bring to pass the immortality and eternal life of man.','Moses 1:39')}</main>
+  <div class="cta"><button class="go" data-a="togifts">See what They give</button></div>`;
  }else if(v==='gifts'){
   const all=me.open.length===GIFTS.length;
-  h=`${bar(2)}<main><h1>Open the gifts</h1><p class="soft">A stocking can remind us of the gifts Heavenly Father and Jesus Christ offer us. Tap each one.</p>
+  h=`${bar(3)}<main><blockquote class="verse first">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.<cite>John 3:16</cite></blockquote>
+  <h1 style="margin-top:22px">The greatest gift</h1><p>The greatest gift God ever gave us is His Son.</p><p class="soft">And His Son gives gifts to us. Tap each one to open it.</p>
   <div class="gifts">${GIFTS.map((g,i)=>me.open.includes(i)?`<div class="gift ${me.last===i?'in':''}"><b>${g.t}</b><span class="soft">${g.d}</span><i>${g.q}</i><cite>${g.r}</cite></div>`:`<button class="gift" data-a="open" data-i="${i}" aria-label="Open gift ${i+1}">${present(g.c)}<span>Tap to open</span></button>`).join('')}</div>
-  ${all?`<div class="in">${verse('For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.','John 3:16')}</div>`:''}</main>
+  ${all?`<p class="lead in">Every one of these comes to us through Jesus Christ.</p>`:''}</main>
   <div class="cta"><button class="go" data-a="tonote" ${all?'':'disabled'}>${all?'What can I give?':`${GIFTS.length-me.open.length} left to open`}</button></div>`;
  }else if(v==='note'){
-  const to=GIVES[me.name];
-  h=`${bar(3)}<main><p class="over">What can I give?</p><h1>A few kind words for ${esc(to)}</h1><p class="soft">Some gifts can't be bought. Tell ${esc(to)} something true and kind. Your name won't be on it, so keep it a secret.</p>
-  <div class="chips">${STARTS.map((s,i)=>`<button data-a="start" data-i="${i}">${s.trim()}…</button>`).join('')}</div>
-  <textarea id="note" maxlength="280" placeholder="Dear ${esc(to)},&#10;" autocapitalize="sentences" enterkeyhint="done">${esc(me.draft||'')}</textarea><div class="count" id="count">${(me.draft||'').length} / 280</div>
-  ${verse('A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.','John 13:34')}</main>
+  const to=GIVES[me.name],k=KINDS[me.kind];
+  h=`${bar(4)}<main><blockquote class="verse first">We love him, because he first loved us.<cite>1 John 4:19</cite></blockquote>`;
+  if(!k)h+=`<h1 style="margin-top:22px">Now you give</h1><p>None of His gifts came from a store. Yours doesn't have to either.</p><p class="soft">You have been given ${esc(to)}. Choose a gift to leave in ${esc(to)}'s stocking. It stays a secret.</p>
+  <ul class="kinds">${KINDS.map((x,i)=>`<li><button data-a="kind" data-i="${i}"><div><b>${x.t}</b><span>${x.d}</span></div>${chevR}</button></li>`).join('')}</ul></main>`;
+  else h+=`<p class="over" style="margin-top:22px">${k.t} for ${esc(to)}</p><p class="q">${esc(k.q(to))}</p>
+  <textarea id="note" maxlength="280" placeholder="${k.ph}…" autocapitalize="sentences" enterkeyhint="done">${esc(me.draft||'')}</textarea><div class="count" id="count">${(me.draft||'').length} / 280</div>
+  <p class="soft small" style="margin-top:12px">A sentence or two is plenty. Your name won't be on it.</p></main>
   <div class="cta"><button class="go" data-a="send">Tuck it into ${esc(to)}'s stocking</button></div>`;
  }else if(v==='mine'){
   const to=GIVES[me.name],got=N[key(me.name)],on=live&&me.live;
   h=`${bar(0)}<main><h1>${esc(me.name)}'s stocking</h1>`;
   if(on){
-   h+=got&&reveal?`<div class="paper in">${esc(got.text||'')}<small>From someone who loves you</small></div>`:`<div class="stage ${got?'in':''}">${sock(me.style,me.name,{glow:!!got})}</div>`;
+   h+=got&&reveal?`<div class="paper in">${esc(got.text||'')}<small>From someone who loves you</small></div>`:`<div class="stage ${got?'in':''}">${sock(me.style,me.col,me.name,{glow:!!got})}</div>`;
    h+=got?(reveal?'':`<p class="soft" style="text-align:center">Someone left you something.</p>`):`<p class="soft" style="text-align:center">Nothing yet. Waiting is part of Christmas.<br>This page will change when a note arrives.</p>`;
-   h+=`<p class="status">Your note to ${esc(to)} ${N[key(to)]?'is in their stocking.':'is on its way.'}</p>`;
+   h+=`<p class="status">Your gift for ${esc(to)} ${N[key(to)]?'is in their stocking.':'is on its way.'}</p>`;
   }else{
-   h+=`<div class="stage">${sock(me.style,me.name)}</div><p class="soft">The phones aren't connected right now, so deliver your note by hand. Pass your phone to ${esc(to)} and let them open it.</p>${reveal?`<div class="paper in">${esc(me.sent)}<small>From someone who loves you</small></div>`:''}`;
+   h+=`<div class="stage">${sock(me.style,me.col,me.name)}</div><p class="soft">The phones aren't connected right now, so deliver your gift by hand. Pass your phone to ${esc(to)} and let them open it.</p>${reveal?`<div class="paper in">${esc(me.sent)}<small>From someone who loves you</small></div>`:''}`;
   }
   h+=`${verse('When ye are in the service of your fellow beings ye are only in the service of your God.','Mosiah 2:17')}<p class="ask">If you could give Jesus Christ one gift this Christmas, something from your heart, what would it be?</p>
   <p style="margin-top:22px"><button class="text" data-a="mantel">See the family mantel</button> &nbsp; <button class="text" data-a="switch">Change name</button></p></main>`;
@@ -212,7 +253,7 @@ function render(){
   const hung=PEOPLE.filter(p=>S[key(p)]).length,notes=PEOPLE.filter(p=>N[key(p)]).length;
   h=`${bar(0)}<main><p class="over">Seeing Christ in Christmas</p><h1>The family mantel</h1>
   ${live?`<div class="tally"><div><b>${hung} of ${PEOPLE.length}</b><span>stockings hung</span></div><div><b>${notes} of ${PEOPLE.length}</b><span>notes delivered</span></div></div>`:'<p class="soft">Connecting to the family mantel…</p>'}
-  <div class="shelf">${PEOPLE.map(p=>{const s=S[key(p)]||(p===me.name&&me.hung?{style:me.style}:null),n=N[key(p)];return `<div>${s?sock(s.style,p,{glow:!!n}):sock(0,p,{ghost:true})}<small>${n?'Has a note':s?'Waiting':''}</small></div>`}).join('')}</div>
+  <div class="shelf">${PEOPLE.map(p=>{const s=S[key(p)]||(p===me.name&&me.hung?{style:me.style,col:me.col}:null),n=N[key(p)];return `<div>${s?sock(s.style,s.col,p,{glow:!!n}):sock(0,0,p,{ghost:true})}<small>${n?'Has a note':s?'Waiting':''}</small></div>`}).join('')}</div>
   <div style="max-width:640px">${verse('Every good gift and every perfect gift is from above, and cometh down from the Father of lights.','James 1:17')}</div>
   ${live?`<p style="margin-top:26px"><button class="text" data-a="reset">${resetArm?'Tap again to clear every stocking and note':'Start over for everyone'}</button></p>`:''}</main>`;
  }
@@ -222,7 +263,7 @@ function render(){
 // stocking picker
 let railT=0;
 function setRail(i,smooth){const r=document.getElementById('rail');if(!r)return;i=Math.max(0,Math.min(STYLES.length-1,i));r.scrollTo({left:r.children[i].offsetLeft-r.children[0].offsetLeft,behavior:smooth?'smooth':'auto'});mark(i)}
-function mark(i){if(i===me.style&&document.querySelector('.rail .on')?.dataset.i==i)return;me.style=i;save();document.querySelectorAll('#rail>div').forEach((d,k)=>d.classList.toggle('on',k===i));document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i));const n=document.getElementById('sname');if(n)n.textContent=STYLES[i].n}
+function mark(i){if(i===me.style&&document.querySelector('.rail .on')?.dataset.i==i)return;me.style=i;save();document.querySelectorAll('#rail>div').forEach((d,k)=>d.classList.toggle('on',k===i));document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i));const n=document.getElementById('sname');if(n)n.textContent=STYLES[i].n;document.querySelectorAll('#sw span').forEach((d,k)=>d.style.background=STYLES[i].v[k])}
 app.addEventListener('scroll',e=>{if(e.target.id!=='rail')return;clearTimeout(railT);railT=setTimeout(()=>{const r=e.target,w=r.children[0].offsetWidth;mark(Math.max(0,Math.min(STYLES.length-1,Math.round(r.scrollLeft/w))))},60)},true);
 app.addEventListener('keydown',e=>{if(e.target.id==='rail'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();setRail(me.style+(e.key==='ArrowRight'?1:-1),true)}});
 
@@ -239,16 +280,18 @@ app.addEventListener('click',async e=>{
  if(!b){const d=e.target.closest('#rail>div');if(d)setRail(+d.dataset.i,true);return}
  if(b.disabled)return;const a=b.dataset.a;
  if(a!=='reset')resetArm=false;
- if(a==='who'){const n=b.dataset.n;if(me.name!==n){const s=S[key(n)];me=fresh();me.name=n;me.style=s?s.style:PEOPLE.indexOf(n)%STYLES.length}go(me.hung?(me.sent?'mine':me.open.length===GIFTS.length?'note':'gifts'):'hang')}
+ if(a==='who'){const n=b.dataset.n;if(me.name!==n){const s=S[key(n)];me=fresh();me.name=n;me.style=s?s.style:PEOPLE.indexOf(n)%STYLES.length;me.col=s?s.col:0}go(me.hung?(me.sent?'mine':me.open.length===GIFTS.length?'note':me.open.length?'gifts':'why'):'hang')}
  else if(a==='back'){if(view==='mantel'){history.replaceState(null,'',location.pathname+location.search);me.step=me.name?me.step:'who';render();scrollTo(0,0)}
-  else if(view==='mine'){me.draft=me.sent;go('note')}else go({hang:'who',gifts:'hang',note:'gifts'}[view]||'who')}
+  else if(view==='mine'){me.draft=me.sent;go('note')}else if(view==='note'&&me.kind>=0){me.kind=-1;me.draft='';go('note')}else go({hang:'who',why:'hang',gifts:'why',note:'gifts'}[view]||'who')}
  else if(a==='switch'){go('who')}
  else if(a==='prev')setRail(me.style-1,true)
  else if(a==='next')setRail(me.style+1,true)
- else if(a==='hang'){b.disabled=true;me.hung=true;me.live=await put('family_stockings?on_conflict=name',{name:key(me.name),color:STYLES[me.style].hex,pattern:0});go(me.open.length===GIFTS.length&&me.sent?'mine':'gifts')}
+ else if(a==='col'){me.col=+b.dataset.k;save();render()}
+ else if(a==='togifts')go('gifts')
+ else if(a==='kind'){me.kind=+b.dataset.i;go('note');const t=document.getElementById('note');if(t)t.focus()}
+ else if(a==='hang'){b.disabled=true;me.hung=true;me.live=await put('family_stockings?on_conflict=name',{name:key(me.name),color:STYLES[me.style].v[me.col],pattern:0});go(me.open.length===GIFTS.length&&me.sent?'mine':'why')}
  else if(a==='open'){me.last=+b.dataset.i;me.open.push(me.last);save();render()}
  else if(a==='tonote')go('note')
- else if(a==='start'){const t=document.getElementById('note');if(!t.value.trim())t.value=STARTS[+b.dataset.i];else if(!t.value.endsWith(' '))t.value+=' ';t.focus();t.setSelectionRange(t.value.length,t.value.length);t.dispatchEvent(new Event('input',{bubbles:true}))}
  else if(a==='send'){const t=document.getElementById('note'),x=t.value.trim();if(!x){t.focus();return}b.disabled=true;me.sent=x;me.draft='';me.live=await put('family_notes?on_conflict=recipient',{recipient:key(GIVES[me.name]),body:x});go('mine')}
  else if(a==='reveal'){reveal=true;render();scrollTo(0,0)}
  else if(a==='mantel'){location.hash='mantel'}
@@ -264,12 +307,12 @@ async function poll(){
  if(busy)return;busy=true;
  try{
   const [s,n]=await Promise.all([api('GET','family_stockings?select=name,color'),api('GET','family_notes?select=recipient,body')]);
-  const S2={},N2={};for(const x of s)S2[x.name]={style:styleOf(x.color)};for(const x of n)N2[x.recipient]={text:x.body};
+  const S2={},N2={};for(const x of s)S2[x.name]=lookOf(x.color);for(const x of n)N2[x.recipient]={text:x.body};
   const ns=JSON.stringify([S2,N2]);let changed=ns!==sig||!live;sig=ns;S=S2;N=N2;live=true;
   // someone cleared everything: start this phone over too
-  if(wasLive&&me.live&&me.hung&&me.name&&!S[key(me.name)]&&me.step!=='hang'&&me.step!=='who'&&Date.now()-(me.at||0)>9000){const nm=me.name,st=me.style;me=fresh();me.name=nm;me.style=st;me.step='hang';save();changed=true;view='who'}
+  if(wasLive&&me.live&&me.hung&&me.name&&!S[key(me.name)]&&me.step!=='hang'&&me.step!=='who'&&Date.now()-(me.at||0)>9000){const nm=me.name,st=me.style,cl=me.col;me=fresh();me.name=nm;me.style=st;me.col=cl;me.step='hang';save();changed=true;view='who'}
   wasLive=true;
-  if(changed&&view!=='note'&&view!=='hang'&&view!=='gifts')render();
+  if(changed&&view!=='note'&&view!=='hang'&&view!=='gifts'&&view!=='why')render();
  }catch(e){if(live){live=false;if(view==='mantel')render()}}
  busy=false;
 }
