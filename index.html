@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Family stockings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#6d1121;--bg2:#8e1b2c;--ink:#fff6f2;--soft:#f6d3cc;--gold:#f0b94a;--card:#00000030;--pine:#2f7d57}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:linear-gradient(170deg,var(--bg2),var(--bg)) fixed;background-color:var(--bg);color:var(--ink);font:17px/1.5 Nunito,Verdana,serif;overflow-x:clip}
+#app{padding-block:22px 40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:560px;margin:0 auto}
+#app.wide{max-width:1240px}
+h1{font:700 clamp(30px,7vw,44px)/1.08 "Shantell Sans",Nunito,Verdana,serif;margin:6px 0 10px}
+h2{font:700 22px/1.2 "Shantell Sans",Nunito,Verdana,serif;margin:0 0 6px}
+p{margin:0 0 14px}.soft{color:var(--soft)}.small{font-size:15px}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{flex:1;height:6px;border-radius:6px;background:#ffffff30}.steps i.on{background:var(--gold)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;color:inherit}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--gold);color:#3b0a12;font-weight:800;font-size:18px;padding:0 24px;width:100%;margin-top:8px}
+.go[disabled]{opacity:.45;cursor:default}
+.plain{background:#ffffff1f;padding:0 16px;font-weight:600}
+.link{background:none;min-height:44px;text-decoration:underline;color:var(--soft);padding:0 4px;font-size:15px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.names button{background:#ffffff1f;font-weight:800;font-size:19px;min-height:60px}
+.names button.done{background:#ffffff0d;color:var(--soft)}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:14px 0}
+.stage{display:grid;place-items:center;margin:4px 0}
+.stage svg{width:min(56vw,210px);height:auto}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.sw button{width:48px;height:48px;border-radius:50%;border:3px solid transparent;min-height:0}
+.sw button[aria-pressed=true]{border-color:#fff}
+.pat button{width:auto;height:48px;border-radius:14px;padding:0 14px;background:#ffffff1f;font-weight:600}
+.pat button[aria-pressed=true]{background:#fff;color:#6d1121;border-color:#fff}
+.gifts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.gift{background:#ffffff14;border-radius:18px;padding:14px;min-height:170px;text-align:left;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4}
+.gift.shut{align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:16px}
+.gift b{font:700 18px/1.2 "Shantell Sans",Nunito,Verdana,serif;color:var(--gold)}
+.gift cite{font-style:normal;color:var(--soft);font-size:14px}
+.gift svg{width:74px;height:74px}
+blockquote{margin:0;font-size:17px}blockquote cite{display:block;font-style:normal;color:var(--soft);font-size:15px;margin-top:6px}
+textarea{width:100%;min-height:130px;font:inherit;font-size:17px;border-radius:14px;border:0;padding:14px;background:#fff;color:#22171a;resize:vertical}
+.count{text-align:right;font-size:14px;color:var(--soft)}
+.note{background:#fff8e6;color:#3b1a12;border-radius:16px;padding:18px;font:500 20px/1.45 "Shantell Sans",Nunito,Verdana,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.mantel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);padding:26px 8px 8px;border-top:22px solid #4a1a12;box-shadow:inset 0 10px 0 #2f0f0a66;border-radius:6px;margin-top:18px}
+.mantel div{text-align:center;font-weight:800}
+.mantel svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
+@media(max-width:640px){.mantel{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mantel small{display:block;font-weight:600;font-size:13px;color:var(--soft);min-height:20px}
+.wait{opacity:.35}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.in{animation:drop .5s ease-out}
+@media(prefers-reduced-motion:reduce){.in{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="app"><h1>Family stockings</h1><p class="soft">Getting the mantel ready…</p></div>
+
+<script>
+{
+const PEOPLE=['Katie','Erika','Taylor','Dad','Mom','Hannah','Carson'];
+// who writes to whom: one loop, so everyone gives one note and gets one
+const GIVES={Erika:'Carson',Carson:'Katie',Katie:'Dad',Dad:'Hannah',Hannah:'Taylor',Taylor:'Mom',Mom:'Erika'};
+const COLORS=['#d23a45','#2f7d57','#2c5fa8','#f0b94a','#8a4fb0','#f3f0ea'];
+const PATS=['Plain','Stripes','Dots'];
+const GIFTS=[
+ {t:'Forgiveness',d:'Because of Jesus Christ, our mistakes do not have to be the end of the story.',q:'"Though your sins be as scarlet, they shall be as white as snow."',r:'Isaiah 1:18'},
+ {t:'Comfort and strength',d:'He knows what every pain feels like, so He knows how to help.',q:'"…that he may know according to the flesh how to succor his people according to their infirmities."',r:'Alma 7:12'},
+ {t:'The Resurrection',d:'A gift for every person who has ever lived.',q:'"For as in Adam all die, even so in Christ shall all be made alive."',r:'1 Corinthians 15:22'},
+ {t:'Eternal life',d:'Received as we come to Him and endure to the end.',q:'"…you shall have eternal life, which gift is the greatest of all the gifts of God."',r:'Doctrine and Covenants 14:7'}];
+const key=n=>n.toLowerCase();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+
+let me={name:'',color:COLORS[0],pat:1,step:'who',open:[],sent:'',hung:false};
+try{Object.assign(me,JSON.parse(localStorage.getItem('fam-stk')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('fam-stk',JSON.stringify(me))}catch(e){}};
+let db=true,live=false,S={},N={},view='',reveal=false,resetArm=false,uid=0;
+const okColor=c=>COLORS.includes(c)?c:COLORS[0];
+
+function sock(color,pat,name,o={}){
+ const id='k'+(uid++),c=okColor(color),ghost=o.ghost;
+ const body='M30 24H74V86C74 98 82 102 94 107C114 115 112 142 88 142H54C38 142 30 130 30 114Z';
+ let deco='';
+ if(pat===1)deco='<path d="M20 52H120M20 74H120M20 96H120M20 118H120" stroke="#fff" stroke-width="7" opacity=".7"/>';
+ if(pat===2)deco=[[42,48],[62,58],[44,72],[64,84],[46,100],[70,108],[92,122],[56,126]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" opacity=".8"/>`).join('');
+ const ink=c==='#f3f0ea'||c==='#f0b94a'?'#6d1121':'#fff';
+ return `<svg viewBox="0 -26 130 186" role="img" aria-label="${esc(name)}'s stocking">`+
+ (o.glow?'<circle cx="52" cy="6" r="30" fill="#f0b94a" opacity=".35"/><path d="M36 24V-10h32v34z" fill="#f0b94a"/><path d="M52 -10v34M36 2h32" stroke="#8e1b2c" stroke-width="4"/>':'')+
+ (ghost?`<path d="${body}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6"/><rect x="24" y="12" width="56" height="22" rx="9" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6"/>`:
+ `<defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><path d="${body}" fill="${c}"/><g clip-path="url(#${id})">${deco}<path d="M74 24V86C74 98 82 102 94 107C114 115 112 142 88 142H74C96 136 96 118 82 110C68 102 62 96 62 84V24Z" fill="#000" opacity=".16"/><path d="M30 118C36 134 44 142 60 142H30Z" fill="#fff" opacity=".85"/></g><rect x="24" y="12" width="56" height="22" rx="9" fill="#fff"/><rect x="24" y="26" width="56" height="8" rx="4" fill="#e6dad4"/>`)+
+ `<text x="52" y="${ghost?70:62}" text-anchor="middle" font-family="Shantell Sans,Nunito,Verdana,serif" font-weight="700" font-size="${name.length>5?12:14}" fill="${ghost?'#fff':ink}" ${ghost?'':`stroke="${ink==='#fff'?'#00000055':'#ffffff88'}" stroke-width="3" paint-order="stroke"`}>${esc(name)}</text></svg>`;
+}
+const box=`<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="30" width="60" height="42" rx="5" fill="#2f7d57"/><rect x="6" y="20" width="68" height="16" rx="5" fill="#3f9a6c"/><rect x="34" y="20" width="12" height="52" fill="#f0b94a"/><path d="M40 20c-14-18-28-4-14 0zM40 20c14-18 28-4 14 0z" fill="#f0b94a"/></svg>`;
+const steps=n=>`<div class="steps" aria-label="Step ${n} of 3">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+
+function render(){
+ const v=location.hash==='#mantel'?'mantel':me.step;view=v;uid=0;
+ app.className=v==='mantel'?'wide':'';
+ let h='';
+ if(v==='who'){
+  h=`<h1>Family stockings</h1><p class="soft">Seeing Christ in Christmas. Tap your name to begin.</p><div class="names">${PEOPLE.map(p=>`<button data-a="who" data-n="${p}" class="${S[key(p)]?'done':''}">${p}${S[key(p)]?' ✓':''}</button>`).join('')}</div><button class="link" data-a="mantel">See the family mantel</button>`;
+ }else if(v==='hang'){
+  h=`${steps(1)}<h1>Hang your stocking</h1><p class="soft">A stocking hangs empty, with your name on it, waiting to be filled by someone who loves you.</p><div class="stage">${sock(me.color,me.pat,me.name)}</div>
+  <h2>Color</h2><div class="sw">${COLORS.map(c=>`<button data-a="color" data-c="${c}" style="background:${c}" aria-label="Color" aria-pressed="${c===me.color}"></button>`).join('')}</div>
+  <h2>Pattern</h2><div class="sw pat">${PATS.map((p,i)=>`<button data-a="pat" data-p="${i}" aria-pressed="${i===me.pat}">${p}</button>`).join('')}</div>
+  <div class="card"><blockquote>"Behold, I have graven thee upon the palms of my hands."<cite>Isaiah 49:16</cite></blockquote></div>
+  <button class="go" data-a="hang">Hang it on the mantel</button><button class="link" data-a="notme">I'm not ${esc(me.name)}</button>`;
+ }else if(v==='gifts'){
+  const all=me.open.length===GIFTS.length;
+  h=`${steps(2)}<h1>Open the gifts</h1><p class="soft">A stocking can remind us of the gifts Heavenly Father and Jesus Christ offer us. Tap each one.</p><div class="gifts">${GIFTS.map((g,i)=>me.open.includes(i)?`<div class="gift"><b>${g.t}</b><span>${g.d}</span><span>${g.q}</span><cite>${g.r}</cite></div>`:`<button class="gift shut" data-a="open" data-i="${i}">${box}Tap to open</button>`).join('')}</div>
+  ${all?`<div class="card in"><h2>The greatest gift</h2><blockquote>"For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."<cite>John 3:16</cite></blockquote></div>`:''}
+  <button class="go" data-a="tonote" ${all?'':'disabled'}>${all?'What can I give?':'Open all four to continue'}</button>`;
+ }else if(v==='note'){
+  const to=GIVES[me.name];
+  h=`${steps(3)}<h1>What can I give?</h1><p class="soft">Saint Nicholas is remembered for giving in secret. Now it's your turn.</p><div class="card"><blockquote>"When ye are in the service of your fellow beings ye are only in the service of your God."<cite>Mosiah 2:17</cite></blockquote></div>
+  <h2>Your secret person is ${esc(to)}</h2><p class="small soft">Write a short, kind note. Something you love about them, or a thank you. It won't show your name. Keep it a secret.</p>
+  <textarea id="note" maxlength="280" placeholder="Dear ${esc(to)}…">${esc(me.draft||'')}</textarea><div class="count" id="count">${(me.draft||'').length}/280</div>
+  <button class="go" data-a="send">Slip it in ${esc(to)}'s stocking</button>`;
+ }else if(v==='mine'){
+  const to=GIVES[me.name],got=N[key(me.name)];
+  h=`<div class="top"><h1>${esc(me.name)}'s stocking</h1></div>`;
+  if(live&&me.live){
+   h+=`<div class="stage ${got?'in':''}">${sock(me.color,me.pat,me.name,{glow:!!got})}</div>`;
+   h+=got?(reveal?`<div class="note in">${esc(got.text||'')}</div><p class="soft small" style="margin-top:12px">From someone who loves you.</p>`:`<button class="go" data-a="reveal">There's something inside. Open it</button>`):`<p class="soft">Nothing yet. Waiting is part of Christmas. This page will light up when a note arrives.</p>`;
+   h+=`<div class="card small">Your note to ${esc(to)} ${N[key(to)]?'is in their stocking ✓':'is on its way…'}</div>`;
+  }else{
+   h+=`<div class="stage">${sock(me.color,me.pat,me.name)}</div><div class="card"><h2>Deliver your note by hand</h2><p class="small soft">The phones aren't linked right now, so be a real secret Nicholas: hand your phone to ${esc(to)} and let them open it.</p>${reveal?`<div class="note in">${esc(me.sent)}</div>`:`<button class="go" data-a="reveal">I'm ${esc(to)}. Open my note</button>`}</div>`;
+  }
+  h+=`<div class="card"><h2>One more question</h2><p style="margin:0">If you could give Jesus Christ one gift this Christmas, not something you could buy, but something from your heart, what would it be?</p></div><button class="plain" data-a="mantel">See the family mantel</button> <button class="link" data-a="notme">I'm not ${esc(me.name)}</button>`;
+ }else{
+  const hung=PEOPLE.filter(p=>S[key(p)]).length,notes=PEOPLE.filter(p=>N[key(p)]).length;
+  h=`<div class="top"><h1>The family mantel</h1><button class="plain" data-a="home">${me.name?'Back to my stocking':'Join in'}</button></div>
+  <p class="soft">${live?`${hung} of ${PEOPLE.length} stockings hung · ${notes} of ${PEOPLE.length} notes delivered`:'This view fills in live when everyone\'s phones are linked. Right now it shows only this device.'}</p>
+  <div class="mantel">${PEOPLE.map(p=>{const s=S[key(p)]||(p===me.name&&me.hung?{color:me.color,pat:me.pat}:null),n=N[key(p)];return `<div class="${s?'':'wait'}">${s?sock(s.color,+s.pat||0,p,{glow:!!n}):sock('',0,p,{ghost:true})}<small>${n?'has a note':s?'waiting':'not hung yet'}</small></div>`}).join('')}</div>
+  <div class="card" style="max-width:720px;margin:26px auto 0;text-align:center"><blockquote>"Every good gift and every perfect gift is from above, and cometh down from the Father of lights."<cite>James 1:17</cite></blockquote></div>
+  ${live?`<p style="text-align:center;margin-top:18px"><button class="link" data-a="reset">${resetArm?'Tap again to clear every stocking and note':'Start over for everyone'}</button></p>`:''}`;
+ }
+ app.innerHTML=h;
+}
+const go=s=>{me.step=s;reveal=false;save();if(location.hash)history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0)};
+const SB='https://ctudqzegbwdsjklrwgkl.supabase.co/rest/v1/',KEY='sb_publishable_PSDEuogtMIZG9j0Ohi9dTg_ByjPlSTS';
+const HEAD={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+async function api(method,path,body,prefer){const r=await fetch(SB+path,{method,headers:prefer?{...HEAD,Prefer:prefer}:HEAD,body:body?JSON.stringify(body):undefined,cache:'no-store'});if(!r.ok)throw new Error('db '+r.status);return method==='GET'?r.json():null}
+async function put(path,data){const [col,id]=path.split('/'),now=new Date().toISOString(),up='resolution=merge-duplicates,return=minimal';
+ try{if(col==='stockings')await api('POST','family_stockings?on_conflict=name',{name:id,color:data.color,pattern:data.pat,updated_at:now},up);
+  else await api('POST','family_notes?on_conflict=recipient',{recipient:id,body:data.text,updated_at:now},up);
+  me.at=Date.now();poll();return true}catch(e){return false}}
+
+app.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+ if(a!=='reset')resetArm=false;
+ if(a==='who'){const n=b.dataset.n;if(me.name!==n){const s=S[key(n)];me={name:n,color:s?okColor(s.color):COLORS[PEOPLE.indexOf(n)%COLORS.length],pat:s?+s.pat||0:1,step:'hang',open:[],sent:'',hung:false,draft:''}}go(me.hung?(me.sent?'mine':me.open.length===4?'note':'gifts'):'hang')}
+ else if(a==='notme'){me.name='';go('who')}
+ else if(a==='color'){me.color=b.dataset.c;save();render()}
+ else if(a==='pat'){me.pat=+b.dataset.p;save();render()}
+ else if(a==='hang'){b.disabled=true;me.hung=true;const ok=await put('stockings/'+key(me.name),{name:me.name,color:me.color,pat:me.pat,at:Date.now()});me.live=ok;go('gifts')}
+ else if(a==='open'){me.open.push(+b.dataset.i);save();render()}
+ else if(a==='tonote')go('note')
+ else if(a==='send'){const t=document.getElementById('note').value.trim();if(!t){document.getElementById('note').focus();return}b.disabled=true;me.sent=t;me.draft='';const ok=await put('notes/'+key(GIVES[me.name]),{text:t,at:Date.now()});me.live=ok;go('mine')}
+ else if(a==='reveal'){reveal=true;render()}
+ else if(a==='mantel'){location.hash='mantel'}
+ else if(a==='home'){history.replaceState(null,'',location.pathname+location.search);me.step=me.name?me.step:'who';render()}
+ else if(a==='reset'){if(!resetArm){resetArm=true;render();return}resetArm=false;try{await api('DELETE','family_notes?recipient=not.is.null');await api('DELETE','family_stockings?name=not.is.null')}catch(e){}S={};N={};sig='';me={name:'',color:COLORS[0],pat:1,step:'who',open:[],sent:'',hung:false};save();render()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='note'){me.draft=e.target.value;save();document.getElementById('count').textContent=e.target.value.length+'/280'}});
+addEventListener('hashchange',render);
+render();
+
+// shared stockings and notes: check the family database every few seconds
+let wasLive=false,sig='',busy=false;
+async function poll(){
+ if(busy)return;busy=true;
+ try{
+  const [s,n]=await Promise.all([api('GET','family_stockings?select=name,color,pattern'),api('GET','family_notes?select=recipient,body')]);
+  const S2={},N2={};for(const x of s)S2[x.name]={color:x.color,pat:x.pattern};for(const x of n)N2[x.recipient]={text:x.body};
+  const ns=JSON.stringify([S2,N2]);let changed=ns!==sig||!live;sig=ns;S=S2;N=N2;live=true;
+  // someone cleared everything: start this phone over too
+  if(wasLive&&me.live&&me.hung&&me.name&&!S[key(me.name)]&&me.step!=='hang'&&me.step!=='who'&&Date.now()-(me.at||0)>9000){me.hung=false;me.open=[];me.sent='';me.step='hang';save();changed=true}
+  wasLive=true;
+  if(changed&&view!=='note'&&view!=='hang'&&view!=='gifts')render();
+ }catch(e){if(live){live=false;if(view==='mantel')render()}}
+ busy=false;
+}
+poll();setInterval(()=>{if(document.visibilityState==='visible')poll()},3000);
+}
+</script>
+</body>
+</html>
