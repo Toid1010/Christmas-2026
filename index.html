@@ -38,6 +38,10 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outli
 .go{display:block;width:100%;min-height:54px;border:0;border-radius:27px;background:var(--ink);color:var(--deep);font:600 17px var(--sans);transition:transform .12s,opacity .12s}
 .go:active{transform:scale(.98);opacity:.85}
 .go[disabled]{background:#f5efe32e;color:#f5efe38a}
+.go2{display:block;width:100%;min-height:54px;margin-top:10px;border:1.5px solid #f5efe380;border-radius:27px;background:none;color:var(--ink);font:600 17px var(--sans)}
+.go2:active{background:#ffffff14}
+.err{color:#ffb4a2;font-size:15px;margin:10px 0 0}
+.paper+.paper{margin-top:-4px;transform:rotate(.5deg)}
 .text{background:none;border:0;color:var(--soft);font-size:15px;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
 /* names */
 .list{list-style:none;margin:22px 0 10px;padding:0;border-top:1px solid var(--line)}
@@ -141,10 +145,10 @@ const STYLES=[
  {n:'Starry night',v:['#1f2f4d','#17443a','#3d2a55','#262a33'],tex:'p-stars',cuff:'#f5efe3',patch:'light',ink:'main',loop:'#cfae6b',rib:1}];
 const HEX={};STYLES.forEach((s,i)=>s.v.forEach((h,k)=>HEX[h]={style:i,col:k}));
 const GIFTS=[
- {t:'Forgiveness',d:'Because of Him, our mistakes are not the end of the story.',q:'He who has repented of his sins, the same is forgiven, and I, the Lord, remember them no more.',r:'Doctrine and Covenants 58:42',c:['#a8322d','#f5efe3']},
- {t:'Peace',d:'A peace the world cannot give, and cannot take away.',q:'Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you.',r:'John 14:27',c:['#ece3d2','#2c6a50']},
- {t:'The Resurrection',d:'A gift for every person who has ever lived.',q:'For as in Adam all die, even so in Christ shall all be made alive.',r:'1 Corinthians 15:22',c:['#1f2f4d','#cfae6b']},
- {t:'Eternal life',d:'Received as we come to Him and endure to the end.',q:'You shall have eternal life, which gift is the greatest of all the gifts of God.',r:'Doctrine and Covenants 14:7',c:['#cfae6b','#8f2a2a']}];
+ {t:'The Atonement',d:'He carried our sins, our pains and our sorrows, so we can be forgiven and healed.',q:'But he was wounded for our transgressions, he was bruised for our iniquities; the chastisement of our peace was upon him; and with his stripes we are healed.',r:'Mosiah 14:5',c:['#a8322d','#f5efe3']},
+ {t:'Peace',d:'Not a life without trouble, but His calm in the middle of it.',q:'Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you.',r:'John 14:27',c:['#ece3d2','#2c6a50']},
+ {t:'Grace',d:'His strength, given to help us do what we could never do alone.',q:'…my grace is sufficient for all men that humble themselves before me; for if they humble themselves before me, and have faith in me, then will I make weak things become strong unto them.',r:'Ether 12:27',c:['#1f2f4d','#cfae6b']},
+ {t:'Resurrection and eternal life',d:'Because of Him, everyone will live again, and all who come to Him can live with God forever.',q:'For behold, this is my work and my glory—to bring to pass the immortality and eternal life of man.',r:'Moses 1:39',c:['#cfae6b','#8f2a2a']}];
 const KINDS=[
  {t:'A thank-you',d:'For something they did, or for who they are.',q:n=>`What do you want to thank ${n} for?`,ph:'Thank you for '},
  {t:'Something I admire',d:'A strength or a goodness you see in them.',q:n=>`What do you admire in ${n}?`,ph:'I admire the way you '},
@@ -157,12 +161,12 @@ const app=document.getElementById('app');
 const chev='<svg viewBox="0 0 11 19" aria-hidden="true"><path d="M9.5 1.5L1.5 9.5l8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const chevR='<svg viewBox="0 0 11 19" aria-hidden="true"><path d="M1.5 1.5l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const fresh=()=>({name:'',style:0,col:0,kind:-1,step:'who',open:[],sent:'',hung:false,live:false,draft:''});
+const fresh=()=>({name:'',style:0,col:0,kind:-1,xto:'',xdraft:'',xsent:'',step:'who',open:[],sent:'',hung:false,live:false,draft:''});
 let me=fresh();
-try{Object.assign(me,JSON.parse(localStorage.getItem('fam-stk3')||'{}'))}catch(e){}
+try{Object.assign(me,JSON.parse(localStorage.getItem('fam-stk4')||'{}'))}catch(e){}
 if(!(me.style>=0&&me.style<STYLES.length))me.style=0;if(!(me.col>=0&&me.col<4))me.col=0;
-const save=()=>{try{localStorage.setItem('fam-stk3',JSON.stringify(me))}catch(e){}};
-let live=false,S={},N={},view='',reveal=false,resetArm=false;
+const save=()=>{try{localStorage.setItem('fam-stk4',JSON.stringify(me))}catch(e){}};
+let live=false,S={},N={},X=[],extraOK=false,sendErr=false,view='',reveal=false,resetArm=false;
 const lookOf=hex=>HEX[hex]||{style:0,col:0};
 
 let uid=0;
@@ -209,51 +213,51 @@ function render(){
   ${verse('I have called thee by thy name; thou art mine.','Isaiah 43:1')}</main>
   <div class="cta"><button class="go" data-a="hang">Hang it on the mantel</button></div>`;
  }else if(v==='why'){
-  h=`${bar(2)}<main><p class="over">Seeing Christ in Christmas</p><h1>Why a stocking?</h1>
-  <p class="soft">Nobody made the Christmas stocking to be a religious symbol, and it isn't in the scriptures. But look at what a stocking does, and it can become a reminder of Jesus Christ.</p>
-  <ul class="why">
-   <li><b>It has your name on it.</b><span>Heavenly Father and Jesus Christ know you by name. You are never one of a crowd to Them.</span></li>
-   <li><b>It hangs empty, waiting.</b><span>We come to the Savior needing things we cannot give ourselves.</span></li>
-   <li><b>Someone who loves you fills it.</b><span>What's inside on Christmas morning is not earned or bought by you. It is given.</span></li>
-  </ul>
-  <p class="lead">So a stocking can remind us of the gifts Heavenly Father and His Son offer each of us.</p>
-  ${verse('For behold, this is my work and my glory—to bring to pass the immortality and eternal life of man.','Moses 1:39')}</main>
+  h=`${bar(2)}<main><p class="over">Seeing Christ in Christmas</p><h1>The origin of the stocking</h1>
+  <p>Saint Nicholas was a Christian bishop in the 300s, in what is now Turkey. Tradition says he was born into wealth and spent his inheritance quietly helping the poor.</p>
+  <p>According to legend, he saved three poor sisters from a life of servitude by tossing bags of gold through their window at night. As the story is told, the gold landed in their stockings, hung by the fire to dry.</p>
+  <p>Centuries later, Dutch settlers carried stories of this generous gift-giver, whom they called Sinterklaas, to America. There his name and image slowly blended with British folklore to become the Santa Claus we know.</p>
+  <p class="lead">Saint Nicholas gave because he followed Jesus Christ. That is how we can see Christ in a stocking: it can remind us of the gifts Heavenly Father and Jesus Christ offer each of us.</p>
+  ${verse('When ye are in the service of your fellow beings ye are only in the service of your God.','Mosiah 2:17')}</main>
   <div class="cta"><button class="go" data-a="togifts">See what They give</button></div>`;
  }else if(v==='gifts'){
   const all=me.open.length===GIFTS.length;
-  h=`${bar(3)}<main><blockquote class="verse first">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.<cite>John 3:16</cite></blockquote>
-  <h1 style="margin-top:22px">The greatest gift</h1><p>The greatest gift God ever gave us is His Son.</p><p class="soft">And His Son gives gifts to us. Tap each one to open it.</p>
+  h=`${bar(3)}<main><h1>The greatest gift</h1><p>The greatest gift God ever gave us is His Son.</p><p class="soft">And His Son gives gifts to us. Tap each one to open it.</p>
   <div class="gifts">${GIFTS.map((g,i)=>me.open.includes(i)?`<div class="gift ${me.last===i?'in':''}"><b>${g.t}</b><span class="soft">${g.d}</span><i>${g.q}</i><cite>${g.r}</cite></div>`:`<button class="gift" data-a="open" data-i="${i}" aria-label="Open gift ${i+1}">${present(g.c)}<span>Tap to open</span></button>`).join('')}</div>
-  ${all?`<p class="lead in">Every one of these comes to us through Jesus Christ.</p>`:''}</main>
+  ${verse('For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.','John 3:16')}</main>
   <div class="cta"><button class="go" data-a="tonote" ${all?'':'disabled'}>${all?'What can I give?':`${GIFTS.length-me.open.length} left to open`}</button></div>`;
  }else if(v==='note'){
   const to=GIVES[me.name],k=KINDS[me.kind];
-  h=`${bar(4)}<main><blockquote class="verse first">We love him, because he first loved us.<cite>1 John 4:19</cite></blockquote>`;
-  if(!k)h+=`<h1 style="margin-top:22px">Now you give</h1><p>None of His gifts came from a store. Yours doesn't have to either.</p><p class="soft">You have been given ${esc(to)}. Choose a gift to leave in ${esc(to)}'s stocking. It stays a secret.</p>
-  <ul class="kinds">${KINDS.map((x,i)=>`<li><button data-a="kind" data-i="${i}"><div><b>${x.t}</b><span>${x.d}</span></div>${chevR}</button></li>`).join('')}</ul></main>`;
-  else h+=`<p class="over" style="margin-top:22px">${k.t} for ${esc(to)}</p><p class="q">${esc(k.q(to))}</p>
+  h=`${bar(4)}<main>`;
+  if(!k)h+=`<h1>Give like Nicholas</h1><p>Nicholas gave at night and never signed his name. Now it's your turn to give the same way.</p><p class="lead">You have secretly been assigned ${esc(to)}.</p><p class="soft">Choose a gift to leave in ${esc(to)}'s stocking, and never tell who it came from.</p>
+  <ul class="kinds">${KINDS.map((x,i)=>`<li><button data-a="kind" data-i="${i}"><div><b>${x.t}</b><span>${x.d}</span></div>${chevR}</button></li>`).join('')}</ul>
+  ${verse('But when thou doest alms, let not thy left hand know what thy right hand doeth: That thine alms may be in secret: and thy Father which seeth in secret himself shall reward thee openly.','Matthew 6:3–4')}</main>`;
+  else h+=`<p class="over">${k.t} for ${esc(to)}</p><p class="q">${esc(k.q(to))}</p>
   <textarea id="note" maxlength="280" placeholder="${k.ph}…" autocapitalize="sentences" enterkeyhint="done">${esc(me.draft||'')}</textarea><div class="count" id="count">${(me.draft||'').length} / 280</div>
-  <p class="soft small" style="margin-top:12px">A sentence or two is plenty. Your name won't be on it.</p></main>
+  <p class="soft small" style="margin-top:12px">A sentence or two is plenty. Don't sign it. Your name won't be on it.</p>${sendErr?'<p class="err">That didn\'t send. Check your connection and try again.</p>':''}</main>
   <div class="cta"><button class="go" data-a="send">Tuck it into ${esc(to)}'s stocking</button></div>`;
+ }else if(v==='extra'){
+  h=`${bar(0)}<main>`;
+  if(!me.xto)h+=`<h1>Write another note</h1><p class="soft">Who is this one for? It stays a secret too.</p>
+  <ul class="list">${PEOPLE.filter(p=>p!==me.name).map(p=>`<li><button data-a="xto" data-n="${p}">${p}<small>${chevR}</small></button></li>`).join('')}</ul></main>`;
+  else h+=`<p class="over">Another note</p><p class="q">A few kind words for ${esc(me.xto)}</p>
+  <textarea id="note" maxlength="280" placeholder="Dear ${esc(me.xto)}, …" autocapitalize="sentences" enterkeyhint="done">${esc(me.xdraft||'')}</textarea><div class="count" id="count">${(me.xdraft||'').length} / 280</div>
+  <p class="soft small" style="margin-top:12px">Don't sign it. Your name won't be on it.</p>${sendErr?'<p class="err">That didn\'t send. Check your connection and try again.</p>':''}</main>
+  <div class="cta"><button class="go" data-a="xsend">Tuck it into ${esc(me.xto)}'s stocking</button></div>`;
  }else if(v==='mine'){
-  const to=GIVES[me.name],got=N[key(me.name)],on=live&&me.live;
+  const to=GIVES[me.name],got=N[key(me.name)],more=X.filter(x=>x.recipient===key(me.name)),n=(got?1:0)+more.length;
   h=`${bar(0)}<main><h1>${esc(me.name)}'s stocking</h1>`;
-  if(on){
-   h+=got&&reveal?`<div class="paper in">${esc(got.text||'')}<small>From someone who loves you</small></div>`:`<div class="stage ${got?'in':''}">${sock(me.style,me.col,me.name,{glow:!!got})}</div>`;
-   h+=got?(reveal?'':`<p class="soft" style="text-align:center">Someone left you something.</p>`):`<p class="soft" style="text-align:center">Nothing yet. Waiting is part of Christmas.<br>This page will change when a note arrives.</p>`;
-   h+=`<p class="status">Your gift for ${esc(to)} ${N[key(to)]?'is in their stocking.':'is on its way.'}</p>`;
-  }else{
-   h+=`<div class="stage">${sock(me.style,me.col,me.name)}</div><p class="soft">The phones aren't connected right now, so deliver your gift by hand. Pass your phone to ${esc(to)} and let them open it.</p>${reveal?`<div class="paper in">${esc(me.sent)}<small>From someone who loves you</small></div>`:''}`;
-  }
-  h+=`${verse('When ye are in the service of your fellow beings ye are only in the service of your God.','Mosiah 2:17')}<p class="ask">If you could give Jesus Christ one gift this Christmas, something from your heart, what would it be?</p>
-  <p style="margin-top:22px"><button class="text" data-a="mantel">See the family mantel</button> &nbsp; <button class="text" data-a="switch">Change name</button></p></main>`;
-  if(on&&got&&!reveal)h+=`<div class="cta"><button class="go" data-a="reveal">Open your note</button></div>`;
-  if(!on&&!reveal)h+=`<div class="cta"><button class="go" data-a="reveal">I'm ${esc(to)}. Open my note</button></div>`;
+  if(reveal&&n)h+=(got?`<div class="paper in">${esc(got.text||'')}<small>From someone who loves you</small></div>`:'')+more.map(x=>`<div class="paper in">${esc(x.body||'')}<small>From someone who loves you</small></div>`).join('');
+  else h+=`<div class="stage ${n?'in':''}">${sock(me.style,me.col,me.name,{glow:!!n})}</div><p class="soft" style="text-align:center">${n?(n>1?`There are ${n} notes in your stocking.`:'Someone left you something.'):'Nothing yet. Waiting is part of Christmas.<br>This page will change when a note arrives.'}</p>`;
+  h+=`<p class="status">Your gift for ${esc(to)} ${N[key(to)]?'is in their stocking. Keep it a secret.':'is on its way.'}${me.xsent?`<br>Your extra note for ${esc(me.xsent)} was delivered.`:''}</p></main>
+  <div class="cta">${reveal&&n?`<button class="go" data-a="unreveal">Back to my stocking</button>`:`<button class="go" data-a="reveal" ${n?'':'disabled'}>${n>1?`Open my notes (${n})`:n?'Open my note':'No note yet'}</button>`}
+  <button class="go2" data-a="mantel">See the family mantel</button>
+  <p style="margin:8px 0 0;text-align:center">${extraOK?'<button class="text" data-a="extra">Write another note</button> &nbsp; ':''}<button class="text" data-a="switch">Change name</button></p></div>`;
  }else{
   const hung=PEOPLE.filter(p=>S[key(p)]).length,notes=PEOPLE.filter(p=>N[key(p)]).length;
   h=`${bar(0)}<main><p class="over">Seeing Christ in Christmas</p><h1>The family mantel</h1>
   ${live?`<div class="tally"><div><b>${hung} of ${PEOPLE.length}</b><span>stockings hung</span></div><div><b>${notes} of ${PEOPLE.length}</b><span>notes delivered</span></div></div>`:'<p class="soft">Connecting to the family mantel…</p>'}
-  <div class="shelf">${PEOPLE.map(p=>{const s=S[key(p)]||(p===me.name&&me.hung?{style:me.style,col:me.col}:null),n=N[key(p)];return `<div>${s?sock(s.style,s.col,p,{glow:!!n}):sock(0,0,p,{ghost:true})}<small>${n?'Has a note':s?'Waiting':''}</small></div>`}).join('')}</div>
+  <div class="shelf">${PEOPLE.map(p=>{const s=S[key(p)]||(p===me.name&&me.hung?{style:me.style,col:me.col}:null),n=N[key(p)]||X.some(x=>x.recipient===key(p));return `<div>${s?sock(s.style,s.col,p,{glow:!!n}):sock(0,0,p,{ghost:true})}<small>${n?'Has a note':s?'Waiting':''}</small></div>`}).join('')}</div>
   <div style="max-width:640px">${verse('Every good gift and every perfect gift is from above, and cometh down from the Father of lights.','James 1:17')}</div>
   ${live?`<p style="margin-top:26px"><button class="text" data-a="reset">${resetArm?'Tap again to clear every stocking and note':'Start over for everyone'}</button></p>`:''}</main>`;
  }
@@ -282,7 +286,7 @@ app.addEventListener('click',async e=>{
  if(a!=='reset')resetArm=false;
  if(a==='who'){const n=b.dataset.n;if(me.name!==n){const s=S[key(n)];me=fresh();me.name=n;me.style=s?s.style:PEOPLE.indexOf(n)%STYLES.length;me.col=s?s.col:0}go(me.hung?(me.sent?'mine':me.open.length===GIFTS.length?'note':me.open.length?'gifts':'why'):'hang')}
  else if(a==='back'){if(view==='mantel'){history.replaceState(null,'',location.pathname+location.search);me.step=me.name?me.step:'who';render();scrollTo(0,0)}
-  else if(view==='mine'){me.draft=me.sent;go('note')}else if(view==='note'&&me.kind>=0){me.kind=-1;me.draft='';go('note')}else go({hang:'who',why:'hang',gifts:'why',note:'gifts'}[view]||'who')}
+  else if(view==='mine'){me.draft=me.sent;go('note')}else if(view==='extra'){if(me.xto){me.xto='';go('extra')}else go('mine')}else if(view==='note'&&me.kind>=0){me.kind=-1;me.draft='';go('note')}else go({hang:'who',why:'hang',gifts:'why',note:'gifts'}[view]||'who')}
  else if(a==='switch'){go('who')}
  else if(a==='prev')setRail(me.style-1,true)
  else if(a==='next')setRail(me.style+1,true)
@@ -292,27 +296,33 @@ app.addEventListener('click',async e=>{
  else if(a==='hang'){b.disabled=true;me.hung=true;me.live=await put('family_stockings?on_conflict=name',{name:key(me.name),color:STYLES[me.style].v[me.col],pattern:0});go(me.open.length===GIFTS.length&&me.sent?'mine':'why')}
  else if(a==='open'){me.last=+b.dataset.i;me.open.push(me.last);save();render()}
  else if(a==='tonote')go('note')
- else if(a==='send'){const t=document.getElementById('note'),x=t.value.trim();if(!x){t.focus();return}b.disabled=true;me.sent=x;me.draft='';me.live=await put('family_notes?on_conflict=recipient',{recipient:key(GIVES[me.name]),body:x});go('mine')}
+ else if(a==='send'){const t=document.getElementById('note'),x=t.value.trim();if(!x){t.focus();return}b.disabled=true;const ok=await put('family_notes?on_conflict=recipient',{recipient:key(GIVES[me.name]),body:x});if(!ok){sendErr=true;me.draft=x;render();return}sendErr=false;me.live=true;me.sent=x;me.draft='';go('mine')}
+ else if(a==='extra'){me.xto='';me.xdraft='';sendErr=false;go('extra')}
+ else if(a==='xto'){me.xto=b.dataset.n;go('extra');const t=document.getElementById('note');if(t)t.focus()}
+ else if(a==='xsend'){const t=document.getElementById('note'),x=t.value.trim();if(!x){t.focus();return}b.disabled=true;let ok=true;try{await api('POST','family_extra_notes',{recipient:key(me.xto),body:x},'return=minimal');poll()}catch(e){ok=false}if(!ok){sendErr=true;me.xdraft=x;render();return}sendErr=false;me.xsent=me.xto;me.xto='';me.xdraft='';go('mine')}
+ else if(a==='unreveal'){reveal=false;render();scrollTo(0,0)}
  else if(a==='reveal'){reveal=true;render();scrollTo(0,0)}
  else if(a==='mantel'){location.hash='mantel'}
- else if(a==='reset'){if(!resetArm){resetArm=true;render();return}resetArm=false;try{await api('DELETE','family_notes?recipient=not.is.null');await api('DELETE','family_stockings?name=not.is.null')}catch(e){}S={};N={};sig='';me=fresh();save();render()}
+ else if(a==='reset'){if(!resetArm){resetArm=true;render();return}resetArm=false;try{if(extraOK)await api('DELETE','family_extra_notes?id=gt.0');await api('DELETE','family_notes?recipient=not.is.null');await api('DELETE','family_stockings?name=not.is.null')}catch(e){}S={};N={};X=[];sig='';me=fresh();save();render()}
 });
-app.addEventListener('input',e=>{if(e.target.id==='note'){me.draft=e.target.value;save();document.getElementById('count').textContent=e.target.value.length+' / 280'}});
+app.addEventListener('input',e=>{if(e.target.id==='note'){if(view==='extra')me.xdraft=e.target.value;else me.draft=e.target.value;save();document.getElementById('count').textContent=e.target.value.length+' / 280'}});
 app.addEventListener('focusin',e=>{if(e.target.id==='note')setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),350)});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 
 // check the family database every few seconds
-let wasLive=false,sig='',busy=false;
+let wasLive=false,sig='',busy=false,tick=0;
 async function poll(){
  if(busy)return;busy=true;
  try{
   const [s,n]=await Promise.all([api('GET','family_stockings?select=name,color'),api('GET','family_notes?select=recipient,body')]);
   const S2={},N2={};for(const x of s)S2[x.name]=lookOf(x.color);for(const x of n)N2[x.recipient]={text:x.body};
-  const ns=JSON.stringify([S2,N2]);let changed=ns!==sig||!live;sig=ns;S=S2;N=N2;live=true;
+  if(extraOK||tick++%10===0){try{X=await api('GET','family_extra_notes?select=recipient,body&order=id');extraOK=true}catch(e){extraOK=false;X=[]}}
+  if(me.hung&&me.name&&!me.live&&!S2[key(me.name)]){me.live=true;put('family_stockings?on_conflict=name',{name:key(me.name),color:STYLES[me.style].v[me.col],pattern:0})}
+  const ns=JSON.stringify([S2,N2,X,extraOK]);let changed=ns!==sig||!live;sig=ns;S=S2;N=N2;live=true;
   // someone cleared everything: start this phone over too
   if(wasLive&&me.live&&me.hung&&me.name&&!S[key(me.name)]&&me.step!=='hang'&&me.step!=='who'&&Date.now()-(me.at||0)>9000){const nm=me.name,st=me.style,cl=me.col;me=fresh();me.name=nm;me.style=st;me.col=cl;me.step='hang';save();changed=true;view='who'}
   wasLive=true;
-  if(changed&&view!=='note'&&view!=='hang'&&view!=='gifts'&&view!=='why')render();
+  if(changed&&view!=='note'&&view!=='hang'&&view!=='gifts'&&view!=='why'&&view!=='extra')render();
  }catch(e){if(live){live=false;if(view==='mantel')render()}}
  busy=false;
 }
