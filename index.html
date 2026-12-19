@@ -260,7 +260,7 @@ function render(){
  }else{
   const hung=PEOPLE.filter(p=>S[key(p)]).length,notes=PEOPLE.filter(p=>N[key(p)]).length;
   h=`${bar(0)}<main><p class="over">Seeing Christ in Christmas</p><h1>The family mantel</h1>
-  ${live?`<div class="tally"><div><b>${hung} of ${PEOPLE.length}</b><span>stockings hung</span></div><div><b>${notes} of ${PEOPLE.length}</b><span>notes delivered</span></div></div>`:'<p class="soft">Connecting to the family mantel…</p>'}
+  ${live?'':'<p class="soft">Connecting to the family mantel…</p>'}
   <div class="shelf">${PEOPLE.map(p=>{const s=S[key(p)]||(p===me.name&&me.hung?{style:me.style,col:me.col}:null),n=N[key(p)]||X.some(x=>x.recipient===key(p));return `<div>${s?sock(s.style,s.col,p,{glow:!!n}):sock(0,0,p,{ghost:true})}<small>${n?'Has a note':s?'Waiting':''}</small></div>`}).join('')}</div>
   <div style="max-width:640px">${verse('Every good gift and every perfect gift is from above, and cometh down from the Father of lights.','James 1:17')}</div>
   ${live?`<p style="margin-top:26px"><button class="text" data-a="reset">${resetArm?'Tap again to clear every stocking and note':'Start over for everyone'}</button></p>`:''}</main>`;
