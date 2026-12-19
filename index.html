@@ -85,7 +85,11 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outli
 button.gift{align-items:center;justify-content:center;gap:10px;color:var(--soft);font-size:14px}
 button.gift:active{background:#ffffff0d}
 button.gift svg{width:78%;max-width:120px;height:auto;filter:drop-shadow(0 8px 8px #00000040)}
-div.gift{grid-column:1/-1;min-height:0;padding:18px;font-size:16px}
+div.gift{min-height:0;padding:18px;font-size:16px}
+.gifts{grid-template-columns:minmax(0,1fr)}
+button.gift{flex-direction:row;justify-content:flex-start;gap:16px;min-height:88px;padding:12px 16px;font-size:15px;text-align:left}
+button.gift svg{width:58px;max-width:58px;flex:none}
+button.gift b{display:block;color:var(--ink);font-size:23px;margin:0 0 3px}
 .gift b{font:600 26px/1.05 var(--serif);margin-bottom:8px}
 .gift i{font:italic 500 19px/1.32 var(--serif);margin-top:auto;padding-top:12px}
 .gift cite{font:500 12px var(--sans);font-style:normal;color:var(--brass);letter-spacing:.04em;text-transform:uppercase;margin-top:8px}
@@ -224,7 +228,7 @@ function render(){
  }else if(v==='gifts'){
   const all=me.open.length===GIFTS.length;
   h=`${bar(3)}<main><h1>The greatest gift</h1><p>The greatest gift God ever gave us is His Son.</p><p class="soft">And His Son gives gifts to us. Tap each one to open it.</p>
-  <div class="gifts">${GIFTS.map((g,i)=>me.open.includes(i)?`<div class="gift ${me.last===i?'in':''}"><b>${g.t}</b><span class="soft">${g.d}</span><i>${g.q}</i><cite>${g.r}</cite></div>`:`<button class="gift" data-a="open" data-i="${i}" aria-label="Open gift ${i+1}">${present(g.c)}<span>Tap to open</span></button>`).join('')}</div>
+  <div class="gifts">${GIFTS.map((g,i)=>me.open.includes(i)?`<div class="gift ${me.last===i?'in':''}"><b>${g.t}</b><span class="soft">${g.d}</span><i>${g.q}</i><cite>${g.r}</cite></div>`:`<button class="gift" data-a="open" data-i="${i}" aria-label="Open gift ${i+1}">${present(g.c)}<span><b>Gift ${i+1}</b>Tap to open</span></button>`).join('')}</div>
   ${verse('Thanks be unto God for his unspeakable gift.','2 Corinthians 9:15')}</main>
   <div class="cta"><button class="go" data-a="tonote" ${all?'':'disabled'}>${all?'What can I give?':`${GIFTS.length-me.open.length} left to open`}</button></div>`;
  }else if(v==='note'){
@@ -252,8 +256,7 @@ function render(){
   else h+=`<div class="stage ${n?'in':''}">${sock(me.style,me.col,me.name,{glow:!!n})}</div><p class="soft" style="text-align:center">${n?(n>1?`There are ${n} notes in your stocking.`:'Someone left you something.'):'Nothing yet. Waiting is part of Christmas.<br>This page will change when a note arrives.'}</p>`;
   h+=`<p class="status">Your gift for ${esc(to)} ${N[key(to)]?'is in their stocking. Keep it a secret.':'is on its way.'}${me.xsent?`<br>Your extra note for ${esc(me.xsent)} was delivered.`:''}</p></main>
   <div class="cta">${reveal&&n?`<button class="go" data-a="unreveal">Back to my stocking</button>`:`<button class="go" data-a="reveal" ${n?'':'disabled'}>${n>1?`Open my notes (${n})`:n?'Open my note':'No note yet'}</button>`}
-  <button class="go2" data-a="mantel">See the family mantel</button>
-  <p style="margin:8px 0 0;text-align:center">${extraOK?'<button class="text" data-a="extra">Write another note</button> &nbsp; ':''}<button class="text" data-a="switch">Change name</button></p></div>`;
+  ${extraOK?'<button class="go2" data-a="extra">Write another note</button>':''}<button class="go2" data-a="mantel">See the family mantel</button></div>`;
  }else{
   const hung=PEOPLE.filter(p=>S[key(p)]).length,notes=PEOPLE.filter(p=>N[key(p)]).length;
   h=`${bar(0)}<main><p class="over">Seeing Christ in Christmas</p><h1>The family mantel</h1>
