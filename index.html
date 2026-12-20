@@ -198,7 +198,7 @@ function sock(si,ci,name,o={}){
 }
 const present=c=>`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="46" width="88" height="62" rx="3" fill="${c[0]}"/><rect x="16" y="46" width="88" height="12" fill="#000" opacity=".16"/><rect x="10" y="32" width="100" height="20" rx="3" fill="${c[0]}"/><rect x="10" y="32" width="100" height="20" rx="3" fill="#fff" opacity=".1"/><rect x="53" y="32" width="14" height="76" fill="${c[1]}"/><path d="M60 32C44 8 22 20 38 30zM60 32C76 8 98 20 82 30z" fill="none" stroke="${c[1]}" stroke-width="7" stroke-linejoin="round"/><circle cx="60" cy="31" r="6" fill="${c[1]}"/></svg>`;
 const verse=(q,r)=>`<blockquote class="verse">${q}<cite>${r}</cite></blockquote>`;
-const bar=(n)=>`<div class="bar"><button class="back" data-a="back" aria-label="Back">${chev}<span>Back</span></button>${n?`<span class="where">Step ${n} of 4</span>`:''}</div>`;
+const bar=(n)=>`<div class="bar"><button class="back" data-a="back" aria-label="Back">${chev}<span>Back</span></button>${n?`<span class="where">Step ${n} of 5</span>`:''}</div>`;
 
 function render(){
  const v=location.hash==='#mantel'?'mantel':me.step;view=v;
@@ -222,18 +222,29 @@ function render(){
   <p>Saint Nicholas was a Christian bishop in the 4th century, in what is now Turkey. Tradition says he was born into wealth and spent his inheritance quietly helping the poor.</p>
   <p>According to the legend, he saved three poor sisters from servant life by tossing bags of gold through their window at night. The gold landed in their stockings, hung by the fire to dry.</p>
   <p>Centuries later, Dutch settlers carried stories of this generous gift-giver, whom they called Sinterklaas, to America. There his name and image slowly blended with British folklore to become the Santa Claus we now know.</p>
-  <p class="lead">Saint Nicholas gave gifts and was selfless. We can see Christ in stockings: they can remind us of the gifts Heavenly Father and Jesus Christ offer each of us.</p>
   ${verse('When ye are in the service of your fellow beings ye are only in the service of your God.','Mosiah 2:17')}</main>
+  <div class="cta"><button class="go" data-a="tosee">How does this point to Christ?</button></div>`;
+ }else if(v==='see'){
+  h=`${bar(3)}<main><p class="over">Seeing Christ in Christmas</p><h1>How can we see Christ in stockings?</h1>
+  <p>Saint Nicholas gave gifts and was selfless. We can see Christ in stockings: they can remind us of the gifts Heavenly Father and Jesus Christ offer each of us.</p>
+  <p class="soft">Nobody made the stocking to be a religious symbol. But look at what a stocking does.</p>
+  <ul class="why">
+   <li><b>It has your name on it.</b><span>Heavenly Father and Jesus Christ know you by name. You are never just one of a crowd to Them.</span></li>
+   <li><b>It hangs empty, waiting.</b><span>We all come to the Savior needing things we cannot give ourselves.</span></li>
+   <li><b>Someone who loves you fills it.</b><span>What's inside on Christmas morning is not earned or bought. It is given.</span></li>
+   <li><b>Its gifts are given quietly.</b><span>Like Nicholas, the Savior gives without asking for credit, and He asks us to give the same way.</span></li>
+  </ul>
+  <p class="lead">So when you see your stocking hanging this Christmas, let it remind you of what Heavenly Father and Jesus Christ have filled your life with.</p></main>
   <div class="cta"><button class="go" data-a="togifts">See what is in your Heavenly Stocking</button></div>`;
  }else if(v==='gifts'){
   const all=me.open.length===GIFTS.length;
-  h=`${bar(3)}<main><h1>The greatest gift</h1><p>The greatest gift God ever gave us is His Son.</p><p class="soft">And His Son gives gifts to us. Tap each one to open it.</p>
+  h=`${bar(4)}<main><h1>The greatest gift</h1><p>The greatest gift God ever gave us is His Son.</p><p class="soft">And His Son gives gifts to us. Tap each one to open it.</p>
   <div class="gifts">${GIFTS.map((g,i)=>me.open.includes(i)?`<div class="gift ${me.last===i?'in':''}"><b>${g.t}</b><span class="soft">${g.d}</span><i>${g.q}</i><cite>${g.r}</cite></div>`:`<button class="gift" data-a="open" data-i="${i}" aria-label="Open gift ${i+1}">${present(g.c)}<span><b>Gift ${i+1}</b>Tap to open</span></button>`).join('')}</div>
   ${verse('Thanks be unto God for his unspeakable gift.','2 Corinthians 9:15')}</main>
   <div class="cta"><button class="go" data-a="tonote" ${all?'':'disabled'}>${all?'What can I give?':`${GIFTS.length-me.open.length} left to open`}</button></div>`;
  }else if(v==='note'){
   const to=GIVES[me.name],k=KINDS[me.kind];
-  h=`${bar(4)}<main>`;
+  h=`${bar(5)}<main>`;
   if(!k)h+=`<h1>Give like Nicholas</h1><p>Nicholas gave at night and never signed his name. Now it's your turn to give the same way.</p><p class="lead">You have secretly been assigned ${esc(to)}.</p><p class="soft">Choose a gift to leave in ${esc(to)}'s stocking, and never tell who it came from.</p>
   <ul class="kinds">${KINDS.map((x,i)=>`<li><button data-a="kind" data-i="${i}"><div><b>${x.t}</b><span>${x.d}</span></div>${chevR}</button></li>`).join('')}</ul>
   ${verse('A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.','John 13:34')}</main>`;
@@ -290,12 +301,13 @@ app.addEventListener('click',async e=>{
  if(a!=='reset')resetArm=false;
  if(a==='who'){const n=b.dataset.n;if(me.name!==n){const s=S[key(n)];me=fresh();me.name=n;me.style=s?s.style:PEOPLE.indexOf(n)%STYLES.length;me.col=s?s.col:0}go(me.hung?(me.sent?'mine':me.open.length===GIFTS.length?'note':me.open.length?'gifts':'why'):'hang')}
  else if(a==='back'){if(view==='mantel'){history.replaceState(null,'',location.pathname+location.search);me.step=me.name?me.step:'who';render();scrollTo(0,0)}
-  else if(view==='mine'){me.draft=me.sent;go('note')}else if(view==='extra'){if(me.xto){me.xto='';go('extra')}else go('mine')}else if(view==='note'&&me.kind>=0){me.kind=-1;me.draft='';go('note')}else go({hang:'who',why:'hang',gifts:'why',note:'gifts'}[view]||'who')}
+  else if(view==='mine'){me.draft=me.sent;go('note')}else if(view==='extra'){if(me.xto){me.xto='';go('extra')}else go('mine')}else if(view==='note'&&me.kind>=0){me.kind=-1;me.draft='';go('note')}else go({hang:'who',why:'hang',see:'why',gifts:'see',note:'gifts'}[view]||'who')}
  else if(a==='switch'){go('who')}
  else if(a==='prev')setRail(me.style-1,true)
  else if(a==='next')setRail(me.style+1,true)
  else if(a==='col'){me.col=+b.dataset.k;save();render()}
  else if(a==='togifts')go('gifts')
+ else if(a==='tosee')go('see')
  else if(a==='kind'){me.kind=+b.dataset.i;go('note');const t=document.getElementById('note');if(t)t.focus()}
  else if(a==='hang'){b.disabled=true;me.hung=true;me.live=await put('family_stockings?on_conflict=name',{name:key(me.name),color:STYLES[me.style].v[me.col],pattern:0});go(me.open.length===GIFTS.length&&me.sent?'mine':'why')}
  else if(a==='open'){me.last=+b.dataset.i;me.open.push(me.last);save();render()}
@@ -326,7 +338,7 @@ async function poll(){
   // someone cleared everything: start this phone over too
   if(wasLive&&me.live&&me.hung&&me.name&&!S[key(me.name)]&&me.step!=='hang'&&me.step!=='who'&&Date.now()-(me.at||0)>9000){const nm=me.name,st=me.style,cl=me.col;me=fresh();me.name=nm;me.style=st;me.col=cl;me.step='hang';save();changed=true;view='who'}
   wasLive=true;
-  if(changed&&view!=='note'&&view!=='hang'&&view!=='gifts'&&view!=='why'&&view!=='extra')render();
+  if(changed&&view!=='note'&&view!=='hang'&&view!=='gifts'&&view!=='why'&&view!=='see'&&view!=='extra')render();
  }catch(e){if(live){live=false;if(view==='mantel')render()}}
  busy=false;
 }
